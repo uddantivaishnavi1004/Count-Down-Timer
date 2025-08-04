@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown Timer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #222;
+            color: #fff;
+            margin-top: 100px;
+        }
+
+        #timer {
+            font-size: 50px;
+            margin-top: 20px;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 18px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Countdown!!</h1>
+    <input type="number" id="minutesInput" placeholder="Enter minutes" min="1" />
+    <button onclick="startCountdown()">Start</button>
+
+    <div id="timer">00:00</div>
+    <script>
+        let countdown;
+
+        function startCountdown() {
+            clearInterval(countdown);
+            const minutes = document.getElementById("minutesInput").value;
+            let timeLeft = minutes * 60;
+
+            countdown = setInterval(() => {
+                const mins = Math.floor(timeLeft / 60);
+                const secs = timeLeft % 60;
+                document.getElementById("timer").textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+                if (timeLeft == 0) {
+                    clearInterval(countdown);
+                    alert("Time's up!");
+                }
+                else {
+                    timeLeft--;
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+
+</html>
